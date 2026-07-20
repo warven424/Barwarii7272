@@ -5,10 +5,10 @@ from telethon.sessions import StringSession
 # ========== ڕێکخستنەکان ==========
 api_id = 33774652
 api_hash = "c438941d8f43a0ff59fcc4b3f3c2fb42"
-session = "1AZWarzgBuyFQd57gW4J-XbkOy6fp4NDaIshg8b21ufEj5d2iDV9QV2Kgb6XWIJ9PNAOB4ZWLbz36aW-FDKnrmq_fAtICRuj_51HhvLs4NvzuTk3VpZBz5K0vP9ark2797VaktricuGKGD5HU7Gn8Hn30YTd6E-DwUt7tfw2SqVJ_P6AdVab81Sxw5yLytxZhbcntdVLNRVc-WofkSWwj_UQyQkPIKK1GlFaLqRbbt45UaRho7s63BT4iukyNfywBdyRPrbWEelLHAdcdzRtFXiLzO6iGzd4EDX3av9oy2u7VO0JbbQ1CKJfCHQ4-8vbMfifE3SNryrzVtX1GNzw_TVZPVnW5NI8="
+session = "1AZWarzgBu0095-8_f2mmYoPA2lyzp9Ci6S3XhdrOYrUSjPjB0rR4jWMJ821uOMtkMROLVdFZCc5Rt7t6bw23iFzepIU8gqg3utYebXMc6HcJIIfWeDgew9M-k3PRjArtbo-NRigRM5yUYkI0QdVDnO9Pe73DCC3crAeHRK7Q1eAERu2Ac8cN4o5cwOwf89zJZnyPRFd0Zo9Vj9YfYfN7IctODZfH8OFBew5L0jvi2ymXfLQthq6oq-83o1r95QTBt1lrzCDBskwZdxBv_p1U5nyQ_OR1PUq3Z1p2novE1zBVHk0YEm98kP1ZxI3pqeQ4r08v9dIX1gZ91F4Mz3kCmRrRWrjH9V0="
 
 SOURCE_CHANNEL = "@WarnisxCcScrap"
-TARGET_CHANNEL = "@Cc428Card"   # گۆڕدرا بۆ Cc428Card
+TARGET_CHANNEL = "@Cc428Card"
 # ===================================
 
 def format_card_data(text):
