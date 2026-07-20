@@ -12,8 +12,8 @@ TARGET_CHANNEL = "@Cc428Card"
 # ===================================
 
 def format_card_data(text):
-    # گەڕان بۆ کارت (ڕێگەدان بە بۆشایی لە دەوری |)
-    cc_match = re.search(r'(\d{15,16})\s*\|\s*(\d{2})\s*\|\s*(\d{4})\s*\|\s*(\d{3,4})', text)
+    # گەڕان بۆ کارت: ڕێگەدان بە ساڵی 2 یان 4 ژمارەیی (\d{2,4})
+    cc_match = re.search(r'(\d{15,16})\s*\|\s*(\d{2})\s*\|\s*(\d{2,4})\s*\|\s*(\d{3,4})', text)
     if cc_match:
         cc, month, year, cvv = cc_match.groups()
         bin_num = cc[:6]
@@ -21,6 +21,7 @@ def format_card_data(text):
         # ئەگەر کارت نەدۆزرایەوە، هەمان دەق بگەڕێنەوە
         return text
 
+    # دەرهێنانی Bank, Country, Type (ڕێگەدان بە دەقی زیادەی دوای Type)
     bank_match = re.search(r'Bank:\s*(.+)', text, re.IGNORECASE)
     country_match = re.search(r'Country:\s*(.+)', text, re.IGNORECASE)
     type_match = re.search(r'Type:\s*(.+)', text, re.IGNORECASE)
@@ -29,6 +30,7 @@ def format_card_data(text):
     country = country_match.group(1).strip() if country_match else "N/A"
     card_type = type_match.group(1).strip() if type_match else "N/A"
 
+    # دروستکردنی فۆرماتی خوازراو
     formatted = f"""KURD Scrapper by @warven_24
 
 CC: `{cc}|{month}|{year}|{cvv}`
@@ -39,6 +41,7 @@ Type: {card_type}
 
 Developed By @warven_24"""
 
+    # ئەگەر کات لە کۆتاییدا هەبوو، زیادیشی بکە
     extra_match = re.search(r'(\d+\s+\d+:\d+\s+[AP]M)$', text)
     if extra_match:
         formatted += f"\n\n{extra_match.group(1)}"
@@ -52,6 +55,7 @@ async def handler(event):
     msg = event.message
     original_text = msg.text or ""
 
+    # پشتگوێخستنی وێنە و لینک
     if msg.media:
         return
     
@@ -68,6 +72,6 @@ async def handler(event):
     new_text = format_card_data(original_text)
     await client.send_message(TARGET_CHANNEL, new_text)
 
-print("Bot is running... (هەموو جۆرە کارتێک: Visa, Mastercard, Amex, Discover)")
+print("Bot is running... (ئێستا ساڵی 2 یان 4 ژمارەیی دەناسێت، هەموو جۆرە کارتێک)")
 client.start()
 client.run_until_disconnected()
